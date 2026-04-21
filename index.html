@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valley Deals</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a1628; color: #f0ede8; font-family: 'DM Sans', sans-serif; min-height: 100vh; }
+
+  nav {
+    background: rgba(8,18,40,0.97); border-bottom: 1px solid #1a2d50;
+    padding: 0 2rem; display: flex; align-items: center; justify-content: space-between;
+    height: 64px; position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 0.08em; color: #fff; line-height: 1; }
+  .logo span { color: #5b9bd5; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { color: #7a95b8; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+  .hero {
+    text-align: center; padding: 4rem 2rem 3.5rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,78,152,0.25) 0%, transparent 70%);
+    border-bottom: 1px solid #1a2d50;
+  }
+  .hero-eyebrow { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; color: #5b9bd5; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 7vw, 5rem); letter-spacing: 0.05em; line-height: 1; margin-bottom: 0.75rem; color: #fff; }
+  .hero h1 span { color: #5b9bd5; }
+  .hero p { color: #7a95b8; font-size: 0.95rem; max-width: 400px; margin: 0 auto 1.5rem; line-height: 1.6; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(91,155,213,0.12); border: 1px solid rgba(91,155,213,0.3); border-radius: 99px; padding: 0.3rem 0.85rem; font-size: 0.75rem; color: #5b9bd5; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #5b9bd5; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .section { padding: 2.5rem 1.5rem; max-width: 1040px; margin: 0 auto; }
+  .section-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.75rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.05em; color: #fff; }
+
+  .filters { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
+  .filter-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .filter-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: #4a6580; font-weight: 600; }
+  select {
+    background: #0f1f3d; color: #f0ede8; border: 1px solid #1e3560; border-radius: 8px;
+    padding: 0.5rem 2rem 0.5rem 0.75rem; font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a6580' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.6rem center; transition: border-color 0.2s;
+  }
+  select:hover, select:focus { border-color: #5b9bd5; outline: none; }
+
+  .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+
+  .deal-card {
+    background: #0f1f3d; border: 1px solid #1a2d50; border-radius: 14px; padding: 1.2rem;
+    transition: border-color 0.2s, transform 0.15s; display: flex; flex-direction: column; gap: 0.6rem;
+    animation: fadeIn 0.25s ease forwards;
+  }
+  .deal-card:hover { border-color: rgba(91,155,213,0.6); transform: translateY(-2px); }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
+  .bar-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: 0.05em; line-height: 1; }
+  .bar-champs      { color: #f5a623; }
+  .bar-brothers    { color: #60c8f5; }
+  .bar-cafe        { color: #c4a8ff; }
+  .bar-pman        { color: #ff8fc8; }
+  .bar-doggies     { color: #4de8a8; }
+  .bar-localwhiskey{ color: #f0c070; }
+  .bar-pickles     { color: #a8d870; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .badge { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.07em; padding: 0.2rem 0.5rem; border-radius: 5px; text-transform: uppercase; white-space: nowrap; }
+  .badge-hh      { background: rgba(91,155,213,0.15); color: #5b9bd5; border: 1px solid rgba(91,155,213,0.3); }
+  .badge-allday  { background: rgba(77,232,168,0.1);  color: #4de8a8; border: 1px solid rgba(77,232,168,0.2); }
+  .badge-food    { background: rgba(196,168,255,0.1); color: #c4a8ff; border: 1px solid rgba(196,168,255,0.2); }
+  .badge-event   { background: rgba(255,143,200,0.1); color: #ff8fc8; border: 1px solid rgba(255,143,200,0.2); }
+  .badge-whiskey { background: rgba(240,192,112,0.12);color: #f0c070; border: 1px solid rgba(240,192,112,0.25); }
+  .badge-note    { background: rgba(255,255,255,0.04);color: #4a6580; border: 1px solid #1e3560; }
+
+  .deal-title { font-size: 0.95rem; font-weight: 600; color: #e8edf5; }
+  .deal-items { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+  .deal-items li { font-size: 0.8rem; color: #7a95b8; line-height: 1.45; padding-left: 0.85rem; position: relative; }
+  .deal-items li::before { content: '·'; position: absolute; left: 0; color: #2a4060; }
+
+  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid #152340; }
+  .day-tag  { font-size: 0.7rem;  color: #4a6580; font-weight: 500; }
+  .time-tag { font-size: 0.72rem; color: #4a6580; font-style: italic; }
+
+  .empty-state { text-align: center; padding: 3rem 1rem; color: #2a4060; grid-column: 1/-1; font-size: 0.9rem; }
+  footer { border-top: 1px solid #1a2d50; padding: 2rem; text-align: center; color: #3a5570; font-size: 0.8rem; }
+  footer span { color: #5b9bd5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Happy Valley <span>Deals</span></div>
+  <div class="nav-links">
+    <a class="active">Deals</a>
+    <a>Events</a>
+    <a>About</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">State College, PA</div>
+  <h1>The Best Deals<br>in <span>Happy Valley</span></h1>
+  <p>Bar specials, happy hours, and daily deals — all in one place.</p>
+  <div class="hero-badge"><div class="dot"></div>Updated weekly</div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-title">Featured Deals</div>
+    <div class="filters">
+      <div class="filter-group">
+        <div class="filter-label">By Day</div>
+        <select id="dayFilter" onchange="render()">
+          <option value="all">All Days</option>
+          <option value="sunday">Sunday</option>
+          <option value="monday">Monday</option>
+          <option value="tuesday">Tuesday</option>
+          <option value="wednesday">Wednesday</option>
+          <option value="thursday">Thursday</option>
+          <option value="friday">Friday</option>
+          <option value="saturday">Saturday</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label">By Bar</div>
+        <select id="barFilter" onchange="render()">
+          <option value="all">All Bars</option>
+          <option value="champs">Champs</option>
+          <option value="brothers">Brothers</option>
+          <option value="cafe">Cafe 210 West</option>
+          <option value="doggies">Doggies</option>
+          <option value="localwhiskey">Local Whiskey</option>
+          <option value="pickles">Pickles</option>
+          <option value="pman">P-Man's</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="deals-grid" id="grid"></div>
+</div>
+
+<footer>
+  <p>© 2025 <span>Happy Valley Deals</span> · State College, PA · Follow us on Instagram <span>@happyvalleydeals</span></p>
+</footer>
+
+<script>
+const DAY_SHORT = {sunday:"Sun",monday:"Mon",tuesday:"Tue",wednesday:"Wed",thursday:"Thu",friday:"Fri",saturday:"Sat"};
+const ALL_DAYS  = ["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+
+const doggiesHH = [
+  "$3 12oz Well Drinks","$4 12oz White Claw (All Varieties)",
+  "$3 24oz Miller Lite / Michelob Ultra / Yuengling",
+  "$1 Off 24oz Draft Beer (excl. Domestic)",
+  "$6 12oz Statesides/Surfsides","$5 B.M.B (Big Monster Bomb)",
+  "$3 Green Tea Shot","$4 2 Slices of Pizza","$4 Garlic Knots",
+  "$1 Pickle","$4 Pretzels","$3 Hot Dog"
+];
+const doggiesEvery = [
+  "$5 24oz Hoop Tea",
+  "$6 24oz Hoop Hound (Peach, Raspberry, Citrus, Mandarin, Blueberry)",
+  "$6 24oz The Mutt (½ Hoop & ½ Rasp Lemonade)",
+  "$6 24oz Raspberry Lemonade","$6 24oz LIT",
+  "$6 16oz Monster + Well Vodka",
+  "$6 16oz Iced Coffee (Caramel, Vanilla, Whipped, PB)",
+  "$12.75 Bucket: 4 16oz Bud Light Cans",
+  "$12.75 Bucket: 5 Labatt Bottles",
+  "$12.75 Bucket: 5 Garage Lime Cans"
+];
+const lw = [
+  "$5 Suntory Highballs — Toki Blended Whiskey or Haku Vodka w/ carbonated seltzer & lemon twist",
+  "$7 Wild Turkey Gold Rush — Wild Turkey, lemon juice, honey syrup",
+  "$3 23oz Miller Lite Drafts","$7 Aperol Spritz","$5 23oz Guinness Drafts"
+];
+const picklesHH = [
+  "Add a shot of Beam to your Frozen Kentucky Coffee — $0.50",
+  "$2 Off New Trail & Sierra craft drafts",
+  "$5 Wines by the glass",
+  "$5 Off all barrel aged cocktails (Tequila or Maker's Old Fashioned, 1792 Manhattan)"
+];
+const picklesHappier = [
+  "$3 Shots: Green Tea, Pink Starburst, Cinnamon Toast Crunch, Freedom of Speech*",
+  "$3 Well Liquors: Vodka, Gin, Whiskey, Tequila, Rum",
+  "$4 Bombs: Georgia Peach, Vegas Bomb, Jager Bomb, Cinnamon Apple",
+  "$4 Fireball Shots",
+  "*Freedom of Speech voted on monthly"
+];
+const picklesAllDay = [
+  "$3 Long Island","$3 Pain Killer","$3 Pickle Back",
+  "$4 Pickles Punch","$4 Ricky Bobby","$4 The Buck Bomb","$4 Frozen Kentucky Coffee",
+  "$4 20oz Miller Draft","$4 Lager Draft","$5 32oz Busch Light Pitcher"
+];
+
+const deals = [
+  // ── CHAMPS ──
+  {bar:"champs",label:"Champs",day:"monday",title:"Monday All-Day Specials",badges:["allday"],time:"All Day",items:["$6 Espresso Martinis","Specialty Hot Dog Menu","$2 Hot Dog + New Trail Crisp Lager"]},
+  {bar:"champs",label:"Champs",day:"monday",title:"Monday Wing Night",badges:["allday","food"],time:"8–11PM",items:["50¢ Wings"]},
+  {bar:"champs",label:"Champs",day:"monday",title:"Monday Late Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Half Off Happy Hour"]},
+  {bar:"champs",label:"Champs",day:"tuesday",title:"Tuesday Deals",badges:["allday"],time:"All Day",items:["$4 Crown Royal Blackberry","$5 Taco + Margarita","$2 Tacos"]},
+  {bar:"champs",label:"Champs",day:"tuesday",title:"Tuesday Late Night",badges:["hh"],time:"9PM–12AM",items:["$2 22oz Double Wells"]},
+  {bar:"champs",label:"Champs",day:"wednesday",title:"Wednesday Deals",badges:["allday","food"],time:"All Day",items:["$4 American Honey","$5 Double Smash Burgers"]},
+  {bar:"champs",label:"Champs",day:"wednesday",title:"Wednesday Late Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Half Off Happy Hour"]},
+  {bar:"champs",label:"Champs",day:"thursday",title:"Thursday All-Day Deals",badges:["allday"],time:"All Day",items:["50¢ Wings","$40 Buckets"]},
+  {bar:"champs",label:"Champs",day:"thursday",title:"Thursday Happy Hour",badges:["hh"],time:"9PM–12AM",items:["$1 Vodka Sodas","$2 Dirty Sprites","$2 Green Tea Shots"]},
+  {bar:"champs",label:"Champs",day:"friday",title:"Friday Deals",badges:["allday"],time:"All Day",items:["$5 Espolòn Tequila"]},
+  {bar:"champs",label:"Champs",day:"friday",title:"Friday Late Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Half Off Happy Hour"]},
+  {bar:"champs",label:"Champs",day:"saturday",title:"Saturday Happy Hour",badges:["hh"],time:"2–4PM",items:["$4 Spritzes","$4 Sun Cruisers","$12 Sun Cruiser Buckets"]},
+  {bar:"champs",label:"Champs",day:"saturday",title:"Saturday Late Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Half Off Happy Hour"]},
+  {bar:"champs",label:"Champs",day:"sunday",title:"Sunday Brunch",badges:["allday","food","event"],time:"11AM–2PM",items:["$25 Mimosa Pitchers","$3 Brunch Boxes","$10 Happy Dad Buckets"]},
+  {bar:"champs",label:"Champs",day:"sunday",title:"Sunday All-Day Deal",badges:["allday"],time:"All Day",items:["$20 1942"]},
+  {bar:"champs",label:"Champs",day:"sunday",title:"Sunday Late Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Half Off Happy Hour"]},
+
+  // ── BROTHERS ──
+  {bar:"brothers",label:"Brothers",day:"monday",title:"Monday Deals",badges:["allday"],time:"All Day",items:["$3 Coors Light Drafts"]},
+  {bar:"brothers",label:"Brothers",day:"monday",title:"Monday Happy Hour",badges:["hh"],time:"9–11PM",items:["$3 All Regular Drafts","$3 Scooby Snack Shots","$3 Wine","$5 32oz OG LIT Pitchers"]},
+  {bar:"brothers",label:"Brothers",day:"tuesday",title:"Tuesday Deals",badges:["allday","food"],time:"All Day / 4–10PM",items:["$3 Bud Light Drafts","$3 Cheeseburgers (Dine-In, 4–10PM)"]},
+  {bar:"brothers",label:"Brothers",day:"tuesday",title:"Tuesday Happy Hour",badges:["hh"],time:"9PM–12AM",items:["$2 Double Well Mixers","$2 Regular Domestic Drafts","$2 Green Tea Shots","Half Price 32oz LIT Pitchers"]},
+  {bar:"brothers",label:"Brothers",day:"wednesday",title:"Wednesday Deals",badges:["allday","food"],time:"All Day",items:["$3 12oz Busch Light Cans","50¢ Wings 9PM–Gone (Dine-In)"]},
+  {bar:"brothers",label:"Brothers",day:"wednesday",title:"Wednesday Happy Hour",badges:["hh"],time:"9–11PM",items:["$3 Vegas Bomb Shots","$4 Double Captain & Cokes","$5 32oz AMF LIT Pitchers"]},
+  {bar:"brothers",label:"Brothers",day:"thursday",title:"Thursday Deals",badges:["allday","event"],time:"All Day / DJ 9PM",items:["$4 Michelob Ultra Cans","DJ starts at 9PM"]},
+  {bar:"brothers",label:"Brothers",day:"thursday",title:"Thursday Happy Hour",badges:["hh"],time:"9PM–12AM",items:["$1 Mini Cherry Bombs","$1 Well Mixers","$4 Quad Wells","$5 32oz OG LIT Pitchers","$8 32oz Busch Pitchers"]},
+  {bar:"brothers",label:"Brothers",day:"friday",title:"Friday Deals",badges:["allday","event"],time:"All Day / DJ 9PM",items:["$5 Corona Bottles","DJ starts at 9PM"]},
+  {bar:"brothers",label:"Brothers",day:"friday",title:"Friday Happy Hour",badges:["hh"],time:"10PM–12AM",items:["$4 Lemon Drop Shots","$5 32oz Skinny Pitchers","$6 32oz OG LIT Pitchers"]},
+  {bar:"brothers",label:"Brothers",day:"saturday",title:"Saturday Deals",badges:["allday","event"],time:"All Day / DJ 9PM",items:["$4 16oz Coors Light Cans","DJ starts at 9PM"]},
+  {bar:"brothers",label:"Brothers",day:"saturday",title:"Saturday Happy Hour",badges:["hh"],time:"10PM–12AM",items:["$5 Tito's Mixers","$6 Vegas Bomb Shots","$7 Double Vodka Redbulls"]},
+  {bar:"brothers",label:"Brothers",day:"sunday",title:"Sunday Deal",badges:["allday"],time:"All Day",items:["$4 Busch Light Pitchers"]},
+
+  // ── DOGGIES ──
+  {bar:"doggies",label:"Doggies",day:"monday",title:"Monday Specials",badges:["allday","food"],time:"Until Midnight",items:["$5 Domestic Pitchers (Miller Lite, Yuengling, Michelob Ultra)","½ Off Cheese Pizzas","$10 Pitcher + Cheese Pizza Combo (Pub Only)"]},
+  {bar:"doggies",label:"Doggies",day:"tuesday",title:"Tuesday Special",badges:["allday"],time:"Until Midnight",items:["$6 24oz Captain Morgan Drinks"]},
+  {bar:"doggies",label:"Doggies",day:"wednesday",title:"Wednesday Specials",badges:["allday","food"],time:"Until Midnight",items:["$6 Skinny Margaritas","$20 Specialty Pies","$10 Skinny Margarita + Cauliflower Crust Pizza Combo (Pub Only)"]},
+  {bar:"doggies",label:"Doggies",day:"thursday",title:"Thursday Special",badges:["allday"],time:"Until Midnight",items:["$5 24oz Monster Island"]},
+  {bar:"doggies",label:"Doggies",day:"friday",title:"Friday Special",badges:["allday"],time:"Until Midnight",items:["$6 24oz Smirnoff Drinks (All Varieties)"]},
+  {bar:"doggies",label:"Doggies",day:"saturday",title:"Saturday Special",badges:["allday"],time:"Until Midnight",items:["$5 24oz IPAs — Sierra Nevada Hazy Little Thing, Tröegs Graffiti Highway, New Trail Broken Heels"]},
+  {bar:"doggies",label:"Doggies",day:"sunday",title:"Sunday Specials",badges:["allday","food"],time:"All Day",items:["$3 Hot Dogs (Pub Only)","$5 Pretzels (Pub Only)","$10 Labatt & Garage Lime Beer Buckets"]},
+  {bar:"doggies",label:"Doggies",day:"sunday",title:"Sunday Happy Hour",badges:["hh"],time:"1–3PM & 8–10PM",items:[...doggiesHH]},
+  ...["monday","tuesday","wednesday"].map(d=>({bar:"doggies",label:"Doggies",day:d,title:"Happy Hour",badges:["hh"],time:"8–10PM",items:[...doggiesHH]})),
+  ...["thursday","friday","saturday"].map(d=>({bar:"doggies",label:"Doggies",day:d,title:"Happy Hour",badges:["hh"],time:"9–11PM",items:[...doggiesHH]})),
+  ...ALL_DAYS.map(d=>({bar:"doggies",label:"Doggies",day:d,title:"All Day Every Day",badges:["allday"],time:"Always",items:[...doggiesEvery]})),
+
+  // ── P-MAN'S ──
+  {bar:"pman",label:"P-Man's",day:"monday",title:"Monday Deals",badges:["allday"],time:"All Day",items:["$7 Liquor Pitchers"]},
+  {bar:"pman",label:"P-Man's",day:"monday",title:"Monday Happy Hour",badges:["hh"],time:"8PM–12AM",items:["Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"tuesday",title:"Tuesday Deals",badges:["allday"],time:"All Day",items:["$4 Sun Cruisers"]},
+  {bar:"pman",label:"P-Man's",day:"tuesday",title:"Tuesday Happy Hour",badges:["hh"],time:"8PM–12AM",items:["$1 Well Drinks","Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"wednesday",title:"Wednesday Deal",badges:["allday"],time:"All Day",items:["$1 Busch Light All Day"]},
+  {bar:"pman",label:"P-Man's",day:"wednesday",title:"Wednesday Happy Hour",badges:["hh"],time:"8PM–12AM",items:["Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"thursday",title:"Thursday Deals",badges:["allday"],time:"All Day",items:["$4 Sun Cruisers"]},
+  {bar:"pman",label:"P-Man's",day:"thursday",title:"Thursday Happy Hour",badges:["hh"],time:"8PM–12AM",items:["$1 Well Drinks","Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"friday",title:"Friday Deal",badges:["allday"],time:"All Day",items:["$4 Surfsides"]},
+  {bar:"pman",label:"P-Man's",day:"friday",title:"Friday Happy Hour",badges:["hh"],time:"5–7PM & 10PM–12AM",items:["Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"saturday",title:"Saturday Deal",badges:["allday"],time:"All Day",items:["$7 Liquor Pitchers"]},
+  {bar:"pman",label:"P-Man's",day:"saturday",title:"Saturday Happy Hour",badges:["hh"],time:"10PM–12AM",items:["Happy Hour Specials"]},
+  {bar:"pman",label:"P-Man's",day:"sunday",title:"Sunday Happy Hour",badges:["hh"],time:"4–6PM",items:["Happy Hour Specials"]},
+
+  // ── CAFE 210 WEST ──
+  {bar:"cafe",label:"Cafe 210 West",day:"sunday",title:"Sunday Specials",badges:["allday"],time:"All Day",items:["$3 Cafe Margaritas — 12oz & Rocks Only (+$0.50 for flavor)","$10 Yuengling Flight Buckets (4 16oz cans)"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"monday",title:"Monday Specials",badges:["allday","food"],time:"All Day",items:["$5 Cafe Tea Pitcher","$5 Burger Basket"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"monday",title:"Monday Happy Hour",badges:["hh"],time:"9–11PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"tuesday",title:"Tuesday Specials",badges:["allday","event","food"],time:"All Day / Karaoke 9PM",items:["$7 Smirnoff Pitcher","$1 Off Salads","Cafe Karaoke at 9PM"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"tuesday",title:"Tuesday Happy Hour",badges:["hh"],time:"9–11PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"wednesday",title:"Wednesday Specials",badges:["allday","event","food"],time:"All Day / Bingo 9PM",items:["$7 Bacardi Pitchers","$5 Pulled Pork Sandwich","Cafe Bingo at 9PM"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"wednesday",title:"Wednesday Happy Hour",badges:["hh"],time:"9–11PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"thursday",title:"Thursday Specials",badges:["allday","event","food"],time:"All Day / Live Music",items:["$5 Cafe Tea Pitchers","$1 Off Wraps","Live Music"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"thursday",title:"Thursday Happy Hour",badges:["hh"],time:"9–11PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"friday",title:"Friday",badges:["event"],time:"Live Music",items:["Live Music"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"friday",title:"Friday Happy Hour",badges:["hh"],time:"6–8PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"saturday",title:"Saturday",badges:["event"],time:"Live Music",items:["Live Music"]},
+  {bar:"cafe",label:"Cafe 210 West",day:"saturday",title:"Saturday Happy Hour",badges:["hh"],time:"9–11PM",items:["½ Off All Drafts & 16oz Cafe Teas","$3 Shots (Green Tea, White Tea, Jolly Rancher, Kamikaze, Sweet Tart, Purple Gatorade)","$4 Surfsides"]},
+
+  // ── LOCAL WHISKEY ──
+  {bar:"localwhiskey",label:"Local Whiskey",day:"sunday",title:"Sunday Specials",badges:["whiskey","food"],time:"11AM–2PM",items:["$6 House Bloody Marys — choice of vodka, tequila, or bourbon","20% off all whiskey (excl. Featured Whiskies)",...lw]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"monday",title:"Local Mondays Rock!!",badges:["whiskey","hh"],time:"10PM–12AM",items:["20% off all whiskey (excl. Featured Whiskies)",...lw]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"tuesday",title:"Tuesday Is a Huge Day!!",badges:["whiskey","hh","event"],time:"10PM–12AM / Live Music 8–10PM",items:["20% off all whiskey (excl. Featured Whiskies)",...lw,"Ted & Veronica Acoustic Duo 8–10PM"]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"wednesday",title:"Release the Whiskey Wednesdays!!",badges:["whiskey","hh"],time:"10PM–12AM",items:["20% off all whiskey (excl. Featured Whiskies)",...lw]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"thursday",title:"Thursday Night Delights!!",badges:["whiskey","hh"],time:"10PM–12AM",items:["20% off all whiskey (excl. Featured Whiskies)",...lw]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"friday",title:"Finally Friday!!",badges:["whiskey","hh"],time:"7–9PM",items:["$5 Suntory Highballs — Toki Blended Whiskey or Haku Vodka w/ carbonated seltzer & lemon twist","$3 23oz Miller Lite Drafts","$7 Aperol Spritz","$5 23oz Guinness Drafts","⚠ No happy hour on Home Game Weekends"]},
+  {bar:"localwhiskey",label:"Local Whiskey",day:"saturday",title:"Saturday Note",badges:["note"],time:"—",items:["⚠ No Saturday happy hours on Home Game Weekends"]},
+
+  // ── PICKLES ──
+  ...ALL_DAYS.map(d=>({bar:"pickles",label:"Pickles",day:d,title:"All Day Every Day",badges:["allday"],time:"Always",items:[...picklesAllDay]})),
+  ...ALL_DAYS.map(d=>({bar:"pickles",label:"Pickles",day:d,title:"Happy Hour Specials",badges:["hh"],time:"Happy Hour",items:[...picklesHH]})),
+  ...["tuesday","wednesday","thursday","friday","saturday"].map(d=>({bar:"pickles",label:"Pickles",day:d,title:"Happier Hour",badges:["hh"],time:"10PM–12AM",items:[...picklesHappier]})),
+];
+
+function badgeHTML(badges) {
+  const map = {hh:"Happy Hour",allday:"All Day",food:"Food",event:"Event",whiskey:"Whiskey",note:"Note"};
+  return badges.map(b=>`<span class="badge badge-${b}">${map[b]||b}</span>`).join('');
+}
+
+function render() {
+  const day = document.getElementById("dayFilter").value;
+  const bar = document.getElementById("barFilter").value;
+  const filtered = deals.filter(d=>(day==="all"||d.day===day)&&(bar==="all"||d.bar===bar));
+  const grid = document.getElementById("grid");
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="empty-state">No deals found — try a different filter combo!</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map((d,i)=>`
+    <div class="deal-card" style="animation-delay:${Math.min(i,16)*0.03}s">
+      <div class="card-top">
+        <div class="bar-name bar-${d.bar}">${d.label}</div>
+        <div class="badges">${badgeHTML(d.badges)}</div>
+      </div>
+      <div class="deal-title">${d.title}</div>
+      <ul class="deal-items">${d.items.map(it=>`<li>${it}</li>`).join('')}</ul>
+      <div class="card-footer">
+        <span class="day-tag">${DAY_SHORT[d.day]}</span>
+        <span class="time-tag">${d.time}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+render();
+</script>
+</body>
+</html>
